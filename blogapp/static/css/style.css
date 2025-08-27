@@ -1023,7 +1023,7 @@ input[type=number] {
     -moz-appearance: textfield;
 }
 
-.card-img-top {
+.blog .card-img-top {
     height: 40dvh;
     object-fit: cover;
 }

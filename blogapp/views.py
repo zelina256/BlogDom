@@ -33,4 +33,4 @@ def article(request, slug):
         "articles": articles,
         "same_training": random_items,
     }
-    return render(request, "article.html", context)
+    return render(request, "articleNew.html", context)

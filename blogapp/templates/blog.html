@@ -49,7 +49,7 @@
                 {% endfor %}
                 <div class="col-12 mx-auto">
                 
-                    <nav aria-label="Page navigation example">
+                    <nav aria-label="pagination">
                         <ul class="pagination justify-content-center">
                             <!-- Previous button -->
                             {% if page_obj.has_previous %}
@@ -60,18 +60,13 @@
                                     <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
                                 </a>
                             </li>
-                            {% else %}
-                            <li class="page-item me-3 disabled">
-                                <a class="page-link btn btn-lg" href="#" aria-label="Previous">
-                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
-                                </a>
-                            </li>
+                
                             {% endif %}
 
                             <!-- Page numbers -->
                             {% for num in page_obj.paginator.page_range %}
                             {% if page_obj.number == num %}
-                            <li class="active  me-3" aria-current="page">
+                            <li class="active me-3" aria-current="page">
                                 <a class="page-link btn" href="?page={{num}}">{{num}}</a>
                             </li>
                             {% else %}
@@ -90,12 +85,7 @@
                                 </a>
                             </li>
                      
-                            {% else %}
-                            <li class="page-item ms-3 disabled">
-                                <a class="page-link btn btn-lg" href="#" aria-label="Next">
-                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
-                                </a>
-                            </li>
+                    
                             {% endif %}
 
                         </ul>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% load static %}
+{% load html_tags %}
+{% block title %} {{articleInfo.article_title_tag}} | Dominusoft Education {% endblock %}
+{% block meta %}
+<meta name="description" content="">
+<meta name="keywords" content="">
+{% endblock %}
+
+{% block content %}
+{% include 'navbar.html' %}
+
+
+<main class="mt-5pt-3 pt-lg-5 container">
+    <section class="section mt-5">
+    <div class="row pe-0">
+        <div class="col-11 mx-auto">
+            <img src="{{articleInfo.article_image.url}}" class="card-img-top rounded-top img-fluid"
+                alt="{{article.article_title}}">
+            <h1 class="display-6 mt-3">{{articleInfo.article_title}}</h1>
+            <div>{{articleInfo.article_infos|html_tags}}</div>
+        </div>
+</div>
+            <div class="row mt-5">
+                {% for article in same_training|slice:":3" %}
+   <div class="col-sm-12 col-md-6 col-lg-4 mb-5">
+                    <div class="card trajnim_card bg-primary border-light shadow-soft h-100 blog-card">
+                        <img src="{{article.article_image.url}}" class="card-img-top rounded-top img-fluid"
+                            alt="{{article.article_title}}">
+                        <div class="card-body pt-2 d-flex flex-column justify-content-between">
+                            <h2 class=" h4 card-title mt-3 fw-bold">{{article.article_title}}</h2>
+                            <p class="card-text">
+
+                            </p>
+                            <a href="{% url 'article' article.article_slug %}" class="btn btn-lg">Mëso më
+                                Shumë</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+    </section>
+</main>
+{% endblock content %}

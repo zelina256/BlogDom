@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% load static %}
+{% load html_tags %}
+{% block title %} Blog | Dominusoft Education {% endblock %}
+{% block meta %}
+<meta name="description" content="">
+<meta name="keywords" content="">
+{% endblock %}
+
+{% block content %}
+{% include 'navbar.html' %}
+
+<main class="mt-5 pt-5">
+    <section class="section section-lg">
+        <div class="container">
+            <!-- Titulli -->
+            <div class="row mb-4 justify-content-center">
+                <div class="col-lg-8 col-xl-8 text-center">
+                    <h1 class="display-4 font-weight-light mb-4">Blog Ynë</h1>
+                    <p>Blogu ynë është vendi ku teknologjia, kreativiteti dhe idetë e reja bashkohen. Këtu do të gjesh
+                        artikuj inspirues dhe
+                        praktike mbi programimin (Frontend & Backend), dizajnin modern, marketingun digjital dhe
+                        inxhinierinë – të shkruara nga
+                        ekspertë të fushës.
+                        Nga këshillat për fillestarët deri te teknikat e avancuara për profesionistët, çdo artikull
+                        është menduar për të të
+                        mbajtur hap pas hapi me trendet më të fundit dhe për të të ndihmuar të rritesh në karrierë.
+                        Lexo, eksperimento dhe bëhu pjesë e komunitetit që e kthen pasionin në sukses!
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                {% for article in page_obj %}
+                <div class="col-sm-12 col-md-6 col-lg-4 mb-5">
+                    <div class="card trajnim_card bg-primary border-light shadow-soft h-100 blog-card">
+                        <img src="{{article.article_image.url}}" class="card-img-top rounded-top img-fluid"
+                            alt="{{article.article_title}}">
+                        <div class="card-body pt-2 d-flex flex-column justify-content-between">
+                            <h2 class=" h4 card-title mt-3 fw-bold">{{article.article_title}}</h2>
+                            <p class="card-text">
+
+                            </p>
+                            <a href="{% url 'article' article.article_slug %}" class="btn btn-lg">Mëso më
+                                Shumë</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="col-12 mx-auto">
+                
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination justify-content-center">
+                            <!-- Previous button -->
+                            {% if page_obj.has_previous %}
+                        
+                            <li class="page-item me-3">
+                                <a class="page-link btn btn-lg" href="?page={{ page_obj.previous_page_number }}"
+                                    aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item me-3 disabled">
+                                <a class="page-link btn btn-lg" href="#" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+                            {% endif %}
+
+                            <!-- Page numbers -->
+                            {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                            <li class="active  me-3" aria-current="page">
+                                <a class="page-link btn" href="?page={{num}}">{{num}}</a>
+                            </li>
+                            {% else %}
+                            <li class="page-item me-3">
+                                <a class="page-link btn" href="?page={{num}}">{{ num }}</a>
+                            </li>
+                            {% endif %}
+                            {% endfor %}
+
+                            <!-- Next button -->
+                            {% if page_obj.has_next %}
+                            <li class="page-item me-3">
+                                <a class="page-link btn btn-lg" href="?page={{page_obj.next_page_number}}"
+                                    aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                     
+                            {% else %}
+                            <li class="page-item ms-3 disabled">
+                                <a class="page-link btn btn-lg" href="#" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                            {% endif %}
+
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+
+        </div>
+
+    </section>
+</main>
+{% endblock content %}

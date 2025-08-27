@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+{% load static %}
+<!-- footer -->
+<footer class="border-top border-light" id="subscribe">
+    <div class="container my-5">
+        <div class="row py-lg-5 py-sm-3">
+            <div class="col-sm-12 col-md-6 col-lg-4">
+                <img src="{% static 'images/logoBardhe.png' %}" alt="Dominusoft" class="logoFooter mt-5">
+                <h6>Kurse Profesionale dhe Shërbime të Specializuara për Biznese
+                </h6>
+                <p class="info_dom pe-4">Në Dominusoft gjeni kurset nga me baziket e deri tek më të avancuar si dhe
+                    certifikimet zyrtare në programe bashkëkohore
+                    të Programimit, Dizajnit Grafik, Marketingut Digital, Inxhinierisë, Arkitekturës dhe Cyber
+                    Security. Përgatituni për
+                    një karrierë të sigurt me kurse praktike dhe shërbime të personalizuara për nevojat e biznesit
+                    tuaj.
+                </p>
+                <p>Empowering Professional Education për një të ardhme të suksesshme në
+                    teknologji dhe inovacion.</p>
+                <div class="mt-5">
+                    <h5 class="text-light fw-bolder fs-4">Kontakto</h5>
+                    <ul class="footer-links list-unstyled lh-lg">
+                        <li><a class="p-2" href="tel:0673005050"><i class="fas fa-phone"></i>&nbsp;&nbsp;<span
+                                    class="text-light">+355 67 300 5050</span></a></li>
+                        <li><a class="p-2" href="mail:info@dominusoft.al"><i
+                                    class="far fa-envelope"></i>&nbsp;&nbsp;<span
+                                    class="text-light">info@dominusoft.al</span></a></li>
+                        <li class="p-2"><i class="fas fa-map-marker"></i>&nbsp;&nbsp;<span class="text-light">Rr:
+                                “Reshit Çollaku”,
+                                Tiranë</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mt-3">
+                <h5 class="text-light fw-bold mb-3">Rreth nesh</h5>
+                <ul class="footer-links list-unstyled">
+                    <li class="mb-1"><a class="p-2" href="">Kurse</a></li>
+                    <li class="mb-1"><a class="p-2" href="">Shërbime</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3 mt-3">
+                <h5 class="text-light fw-bold mb-3">Kurset</h5>
+                <ul class="footer-links list-unstyled">
+                    {% for cat_train in cat_trainings %}
+                    <li class="mb-1"><a class="p-2"
+                            href="../../trajnime-profesionale/{{cat_train.cat_slug}}">{{cat_train.cat_training_name}}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-3 mt-3">
+                <h5 class="text-light fw-bold mb-4">Subscribe</h5>
+                <p class="mb-2">Për informacione më të detajuara mbi kurset e reja, vendosni email tuaj dhe shtypni
+                    butonin "Dërgo". Do të jeni ndër të parët që do të merrni datat e reja të kurseve.
+                </p>
+                <form action="#subscribe" method="POST" class="subcribe_form">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <input type="email" class="form-control sub_form" id="subcribe"
+                            placeholder="Vendosni email tuaj" name="subscribe_email" required>
+                        <button type="submit" name="subscribe_button"
+                            class="btn subcribe btn-lg bt-sub mt-4 px-3 w-100"> Dërgo
+                        </button>
+                    </div>
+                </form>
+                {% for message in messages %}
+                {% if "subscribe" in message.tags %}
+                <div class="mt-5">
+                    <div class="alert {{ message.tags }} alert-dismissible fade show" id="a" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid sec_footer">
+        <div class="container pt-3">
+            <div class="row">
+                <div class="col-12 col-md-4 text-center text-md-start">
+                    <p class="mt-3">&copy; <span id="year"></span> Dominusoft. All rights reserved.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <ul class="d-flex list-unstyled me-4 justify-content-center align-content-center">
+                        <li>
+                            <a href="https://www.instagram.com/dominusoft_education/" target="_blank" rel="noopener"
+                                aria-label="Faqja Instagram" class="btn follow">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li class="">
+                            <a href="https://m.facebook.com/DominusoftEducation/" target="_blank" class="btn follow"
+                                rel="noopener" aria-label="Faqja Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        </li>
+                        <li class="">
+                            <a href="https://al.linkedin.com/company/dominusoft-company?trk=public_profile_experience-item_profile-section-card_subtitle-click"
+                                target="_blank" rel="noopener" aria-label="Faqja Linkedin" class="btn follow">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </li>
+                        <li class="">
+                            <a href="https://www.tiktok.com/@dominusoft_education" target="_blank" class="btn follow"
+                                rel="noopener" aria-label="Faqja TikTok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-12 col-md-4 terms">
+                    <ul class="list-inline text-center text-md-end mt-0 mt-lg-3">
+                        <li class="list-inline-item"><a href="" target="_blank"
+                                class="text-decoration-none">Termat dhe
+                                Kushtet</a></li>
+                        <li class="list-inline-item"><a href="" target="_blank"
+                                class="text-decoration-none">Politikat e Privatësisë</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- fund footer -->

@@ -22,17 +22,17 @@
           
             <div>{{articleInfo.article_infos|html_tags}}</div>
         </div>
-        <div class="col-4 mt-2">
+        <div class="col-4 mt-5">
         <div class="row">
             <h2 class="mt-3">Artikuj të tjerë të ngjashëm</h2>
             <hr>
                 {% for article in same_training|slice:":3" %}
-   <div class="col-sm-12 mb-3">
+   
                            <a href="{% url 'article' article.article_slug %}" style="color: #2f3155;
     font-size: 20px;
-    font-weight: bold;">{{article.article_title}}</a> 
-
-                    </div>
+    font-weight: bold;" class="mb-4 mt-3">{{article.article_title}}</a> 
+<hr>
+                
              
                 {% endfor %}
             </div>
